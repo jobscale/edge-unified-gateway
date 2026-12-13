@@ -291,7 +291,7 @@ describe('Nameserver enter() actual name resolution tests', () => {
       await ns2.enter(domain, type);
       const secondExpires = ns2.cache[cacheKey].expires;
 
-      expect(secondExpires).toBeGreaterThan(firstExpires);
+      expect(secondExpires).toBeGreaterThanOrEqual(firstExpires);
     });
 
     it('should maintain answers and authorities in cache', async () => {

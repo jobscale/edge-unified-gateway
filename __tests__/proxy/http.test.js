@@ -121,13 +121,13 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
       write: jest.fn(() => true),
       pipe: jest.fn(function(source) {
         // source ストリームをしっかり消費する
-        source.on('data', (chunk) => {
+        source.on('data', chunk => {
           this.write(chunk);
         });
         source.on('end', () => {
           this.end();
         });
-        source.on('error', (err) => {
+        source.on('error', err => {
           this.destroy(err);
         });
         return this;
@@ -140,7 +140,7 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
     });
 
     // httpProxy の非同期完了とストリーム処理のタイミングを待つ
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       setTimeout(() => {
         resolve();
       }, 50);
@@ -188,20 +188,20 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
       on: jest.fn(),
       once: jest.fn(),
       pipe: jest.fn(function(source) {
-        source.on('data', (chunk) => {
+        source.on('data', chunk => {
           this.write(chunk);
         });
         source.on('end', () => {
           this.end();
         });
-        source.on('error', (err) => {
+        source.on('error', err => {
           this.destroy(err);
         });
         return this;
       }),
     };
 
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       httpProxy(req, res).then(resolve).catch(resolve);
     });
 
@@ -243,20 +243,20 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
       on: jest.fn(),
       once: jest.fn(),
       pipe: jest.fn(function(source) {
-        source.on('data', (chunk) => {
+        source.on('data', chunk => {
           this.write(chunk);
         });
         source.on('end', () => {
           this.end();
         });
-        source.on('error', (err) => {
+        source.on('error', err => {
           this.destroy(err);
         });
         return this;
       }),
     };
 
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       httpProxy(req, res).then(resolve).catch(resolve);
     });
 
@@ -294,20 +294,20 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
       on: jest.fn(),
       once: jest.fn(),
       pipe: jest.fn(function(source) {
-        source.on('data', (chunk) => {
+        source.on('data', chunk => {
           this.write(chunk);
         });
         source.on('end', () => {
           this.end();
         });
-        source.on('error', (err) => {
+        source.on('error', err => {
           this.destroy(err);
         });
         return this;
       }),
     };
 
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       httpProxy(req, res).then(resolve).catch(resolve);
     });
 
