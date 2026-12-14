@@ -2,7 +2,7 @@
   {
     "name": "jsx.jp",
     "type": "A",
-    "content": "99.84.48.57",
+    "content": "18.65.148.21",
     "ttl": 1,
     "proxied": true
   },
@@ -66,6 +66,13 @@
     "name": "*.a.jsx.jp",
     "type": "CNAME",
     "content": "a.jsx.jp",
+    "ttl": 120,
+    "proxied": false
+  },
+  {
+    "name": "any.jsx.jp",
+    "type": "A",
+    "content": "0.0.0.0",
     "ttl": 120,
     "proxied": false
   },
@@ -224,20 +231,6 @@
     "proxied": false
   },
   {
-    "name": "dev.jsx.jp",
-    "type": "A",
-    "content": "18.65.148.21",
-    "ttl": 1,
-    "proxied": true
-  },
-  {
-    "name": "dev-api.jsx.jp",
-    "type": "CNAME",
-    "content": "d-re5mbcxjmk.execute-api.us-east-1.amazonaws.com",
-    "ttl": 1,
-    "proxied": true
-  },
-  {
     "name": "fly.jsx.jp",
     "type": "A",
     "content": "66.241.124.27",
@@ -282,28 +275,35 @@
   {
     "name": "mac.in.jsx.jp",
     "type": "A",
-    "content": "172.16.179.208",
+    "content": "172.16.179.227",
+    "ttl": 120,
+    "proxied": false
+  },
+  {
+    "name": "ns.in.jsx.jp",
+    "type": "A",
+    "content": "172.20.100.30",
     "ttl": 120,
     "proxied": false
   },
   {
     "name": "os.in.jsx.jp",
     "type": "A",
-    "content": "172.31.29.190",
+    "content": "10.2.1.243",
     "ttl": 120,
     "proxied": false
   },
   {
     "name": "trixie.in.jsx.jp",
     "type": "A",
-    "content": "172.16.6.107",
+    "content": "10.0.2.4",
     "ttl": 120,
     "proxied": false
   },
   {
     "name": "us.in.jsx.jp",
     "type": "A",
-    "content": "10.0.1.230",
+    "content": "10.2.1.243",
     "ttl": 120,
     "proxied": false
   },
@@ -408,7 +408,7 @@
   {
     "name": "os.jsx.jp",
     "type": "A",
-    "content": "15.152.59.0",
+    "content": "16.208.42.123",
     "ttl": 120,
     "proxied": false
   },
@@ -462,20 +462,6 @@
     "proxied": false
   },
   {
-    "name": "stg.jsx.jp",
-    "type": "A",
-    "content": "18.65.148.27",
-    "ttl": 1,
-    "proxied": true
-  },
-  {
-    "name": "stg-api.jsx.jp",
-    "type": "CNAME",
-    "content": "d-dunwvglf58.execute-api.ap-northeast-3.amazonaws.com",
-    "ttl": 1,
-    "proxied": true
-  },
-  {
     "name": "stg-zipcode.jsx.jp",
     "type": "CNAME",
     "content": "d-9npdoigvo1.execute-api.ap-northeast-1.amazonaws.com",
@@ -485,7 +471,7 @@
   {
     "name": "us.jsx.jp",
     "type": "A",
-    "content": "54.209.0.54",
+    "content": "16.208.42.123",
     "ttl": 120,
     "proxied": false
   },

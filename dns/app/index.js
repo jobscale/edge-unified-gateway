@@ -1,4 +1,5 @@
 import fs from 'fs/promises';
+import path from 'path';
 import dnsPacket from 'dns-packet';
 import { formatTimestamp } from '@jobscale/timestamp';
 import { resolver } from './resolver.js';
@@ -95,7 +96,7 @@ export class Nameserver {
     if (type === 'PTR' && name.endsWith('.ip6.arpa')) return opts;
     // custom TXT record for version and cache
     if (type === 'TXT' && name === 'version') {
-      const json = JSON.parse(await fs.readFile('package.json'));
+      const json = JSON.parse(await fs.readFile(path.join(process.cwd(), 'package.json'), 'utf-8'));
       opts.answers.push({ name, type: 'TXT', data: json.version, ttl: 300 });
       return opts;
     }
