@@ -21,6 +21,13 @@ describe('Nameserver enter() actual name resolution tests', () => {
           expect(/^\d+\.\d+\.\d+$/.test(follow.data)).toBe(true);
         });
 
+        it('should follow TXT record for version.jsx.jp', async () => {
+          const result = await ns.enter('version.jsx.jp', 'TXT');
+          const follow = result.answers.find(a => a.type === 'TXT');
+          expect(follow).toBeDefined();
+          expect(/^\d+\.\d+\.\d+$/.test(follow.data)).toBe(true);
+        });
+
         it('should resolve internal domain dark.internal with A record', async () => {
           const result = await ns.enter('dark.internal', 'A');
           const answer = result.answers.find(a => a.name === 'dark.internal');

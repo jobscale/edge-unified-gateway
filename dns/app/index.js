@@ -95,7 +95,7 @@ export class Nameserver {
     // IPv6 PTR (ip6.arpa) REFUSED
     if (type === 'PTR' && name.endsWith('.ip6.arpa')) return opts;
     // custom TXT record for version and cache
-    if (type === 'TXT' && name === 'version') {
+    if (type === 'TXT' && ['version', 'version.jsx.jp'].includes(name)) {
       const json = JSON.parse(await fs.readFile(path.join(process.cwd(), 'package.json'), 'utf-8'));
       opts.answers.push({ name, type: 'TXT', data: json.version, ttl: 300 });
       return opts;
