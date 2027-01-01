@@ -94,7 +94,6 @@ export const proxyConnect = (req, clientSocket, head) => {
   }
 
   // 通常の CONNECT 代行
-  logger.info({ CONNECT: ip, host });
   const serverSocket = net.connect(port, host, () => {
     clientSocket.write(
       'HTTP/1.1 200 Connection Established\r\n' +
