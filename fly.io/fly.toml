@@ -1,4 +1,4 @@
-app = 'edge-app'
+app = 'edge-app-gateway'
 primary_region = 'nrt'
 
 [build]

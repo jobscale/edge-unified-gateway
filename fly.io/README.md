@@ -1,4 +1,4 @@
-fly apps create edge-app
+fly apps create edge-app-gateway
 fly deploy
 fly scale show
 fly scale count 1
@@ -12,4 +12,4 @@ fly certs add edge.jsx.jp
 fly certs list
 fly certs show edge.jsx.jp
 fly certs check edge.jsx.jp
-fly ips allocate-v4 -a edge-app
+fly ips allocate-v4 -a edge-app-gateway
