@@ -284,21 +284,17 @@ describe('Nameserver enter() actual name resolution tests', () => {
 
       // Initial query
       await ns2.enter(domain, type);
-      const firstExpires = ns2.cache[cacheKey].expires;
-
-      // Wait a bit to ensure different second
-      await new Promise(resolve => {
-        setTimeout(resolve, 1100);
-      });
+      const firstEntry = ns2.cache[cacheKey];
 
       // Force expiration (in seconds)
       ns2.cache[cacheKey].expires = Math.floor(Date.now() / 1000) - 1;
 
       // Next query should refetch
       await ns2.enter(domain, type);
-      const secondExpires = ns2.cache[cacheKey].expires;
+      const secondEntry = ns2.cache[cacheKey];
 
-      expect(secondExpires).toBeGreaterThanOrEqual(firstExpires);
+      expect(secondEntry).not.toBe(firstEntry);
+      expect(secondEntry.expires).toBeGreaterThan(Math.floor(Date.now() / 1000));
     });
 
     it('should maintain answers and authorities in cache', async () => {
