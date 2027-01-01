@@ -1,5 +1,6 @@
 app = 'edge-app-gateway'
 primary_region = 'nrt'
+swap_size_mb = 128
 
 [build]
   image = 'ghcr.io/jobscale/edge-unified-gateway:edge-app'
@@ -14,9 +15,15 @@ primary_region = 'nrt'
     port = 80
     handlers = []
 
+[[services]]
+  protocol = 'tcp'
+  internal_port = 3443
+  auto_start_machines = true
+  min_machines_running = 1
+
   [[services.ports]]
     port = 443
-    handlers = ['tls']
+    handlers = []
 
 [[services]]
   protocol = 'udp'
@@ -26,7 +33,6 @@ primary_region = 'nrt'
 
   [[services.ports]]
     port = 53
-    handlers = []
 
 [[services]]
   protocol = 'tcp'
@@ -48,7 +54,14 @@ primary_region = 'nrt'
     port = 123
     handlers = []
 
+[[files]]
+  guest_path = "/home/node/jsx.jp/fullchain.pem"
+  local_path = "jsx.jp/fullchain.pem"
+
+[[files]]
+  guest_path = "/home/node/jsx.jp/private.pem"
+  local_path = "jsx.jp/private.pem"
+
 [[vm]]
   size = 'shared-cpu-1x'
   memory = '256mb'
-  swap_size_mb = 256
