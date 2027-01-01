@@ -33,6 +33,9 @@ jobs:
         - name: regular
           irregular: ''
           docker_file: Dockerfile
+        - name: edge-app
+          irregular: 'edge-app'
+          docker_file: edge-app/Dockerfile
 
     permissions:
       contents: read

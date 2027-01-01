@@ -1,0 +1,54 @@
+app = 'edge-app'
+primary_region = 'nrt'
+
+[build]
+  image = 'ghcr.io/jobscale/edge-unified-gateway:edge-app'
+
+[[services]]
+  protocol = 'tcp'
+  internal_port = 3128
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 80
+    handlers = []
+
+  [[services.ports]]
+    port = 443
+    handlers = ['tls']
+
+[[services]]
+  protocol = 'udp'
+  internal_port = 53
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 53
+    handlers = []
+
+[[services]]
+  protocol = 'tcp'
+  internal_port = 53
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 53
+    handlers = []
+
+[[services]]
+  protocol = 'tcp'
+  internal_port = 22
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 123
+    handlers = []
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
+  swap_size_mb = 256

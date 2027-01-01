@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+main() {
+  /etc/init.d/ssh start
+
+  exec npm start
+}
+
+main
