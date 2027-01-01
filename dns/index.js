@@ -4,8 +4,12 @@ import { formatTimestamp } from '@jobscale/timestamp';
 import { Nameserver } from './app/index.js';
 
 const JEST_TEST = Object.keys(process.env).filter(v => v.toLowerCase().match('jest')).length;
-const DNS_BIND = process.env.DNS_BIND || '0.0.0.0';
-const DNS_PORT = Number.parseInt(process.env.DNS_PORT, 10) || 53;
+const {
+  DNS_BIND_TCP = '0.0.0.0',
+  DNS_PORT_TCP = '53',
+  DNS_BIND_UDP = '0.0.0.0',
+  DNS_PORT_UDP = '53',
+} = process.env;
 
 const logger = new Proxy(console, {
   get(target, property) {
@@ -71,8 +75,8 @@ const udpServer = async (port, bind = '127.0.0.1') => {
 
 const main = async () => {
   if (JEST_TEST) return;
-  tcpServer(DNS_PORT, DNS_BIND);
-  udpServer(DNS_PORT, DNS_BIND);
+  tcpServer(Number.parseInt(DNS_PORT_TCP, 10), DNS_BIND_TCP);
+  udpServer(Number.parseInt(DNS_PORT_UDP, 10), DNS_BIND_UDP);
 };
 
 export default main();

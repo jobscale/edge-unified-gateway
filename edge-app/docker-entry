@@ -5,7 +5,7 @@ main() {
   sleep 1
   /etc/init.d/ssh start
 
-  exec npm start
+  DNS_BIND_UDP=fly-global-services exec npm start
 }
 
 main
