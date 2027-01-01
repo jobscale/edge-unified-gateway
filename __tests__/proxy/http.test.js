@@ -94,7 +94,12 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
     jest.clearAllMocks();
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it('GET リクエストを上流に転送し、レスポンスを返す', async () => {
+    const info = jest.spyOn(console, 'info').mockImplementation(() => {});
     // fetch をモック
     const mockResponseBody = Readable.from(['{"test": "data"}']);
     global.fetch = jest.fn().mockResolvedValue({
@@ -108,6 +113,7 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
       url: 'http://example.com/api',
       method: 'GET',
       headers: { 'user-agent': 'test' },
+      socket: { remoteAddress: '::ffff:10.0.0.5' },
     };
 
     // response オブジェクトを作成（Writable ストリームとしての実装）
@@ -159,6 +165,9 @@ describe('httpProxy（ユニットテスト - fetch モック）', () => {
     // レスポンスのヘッダが設定されたか確認
     expect(res.setHeader).toHaveBeenCalledWith('content-type', 'application/json');
     expect(res.writeHead).toHaveBeenCalledWith(200);
+    expect(info).toHaveBeenCalledWith(
+      'Proxying HTTP request from', '10.0.0.5', 'to', 'http://example.com/api',
+    );
   });
 
   it('POST リクエストでボディを転送', async () => {

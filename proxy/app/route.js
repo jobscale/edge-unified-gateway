@@ -17,7 +17,8 @@ body {
 const title = '<title>Special ECO System</title>';
 
 export const httpProxy = async (req, res) => {
-  logger.info('Proxying HTTP request to', req.url);
+  const sourceIp = req.socket?.remoteAddress?.replace(/^::ffff:/, '') ?? 'unknown';
+  logger.info('Proxying HTTP request from', sourceIp, 'to', req.url);
   const headers = { ...req.headers };
   const hopByHop = [
     'connection', 'proxy-connection', 'keep-alive', 'transfer-encoding',
