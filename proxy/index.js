@@ -4,6 +4,7 @@ import fs from 'fs';
 import { formatTimestamp } from '@jobscale/timestamp';
 import { swallow, proxyConnect } from './app/index.js';
 import { router } from './app/route.js';
+import { withProxyProtocol } from './app/proxyProtocol.js';
 
 const JEST_TEST = Object.keys(process.env).filter(v => v.toLowerCase().match('jest')).length;
 const PROXY_BIND = process.env.DNS_BIND || '0.0.0.0';
@@ -21,7 +22,7 @@ const httpServer = (port, bind = '127.0.0.1') => {
   server.on('connection', socket => socket.on('error', swallow));
   server.on('connect', proxyConnect);
   server.on('request', router);
-  server.listen(port, bind, () => {
+  withProxyProtocol(server, swallow).listen(port, bind, () => {
     logger.info(`HTTP CONNECT proxy running on ${bind}:${port}`);
   });
 };
@@ -37,7 +38,7 @@ const httpsServer = (port, bind = '127.0.0.1') => {
   server.on('connection', socket => socket.on('error', swallow));
   server.on('connect', proxyConnect);
   server.on('request', router);
-  server.listen(port, bind, () => {
+  withProxyProtocol(server, swallow).listen(port, bind, () => {
     logger.info(`HTTPS CONNECT proxy running on ${bind}:${port}`);
   });
 };

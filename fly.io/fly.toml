@@ -13,7 +13,7 @@ swap_size_mb = 128
 
   [[services.ports]]
     port = 80
-    handlers = []
+    handlers = ['proxy_proto']
 
 [[services]]
   protocol = 'tcp'
@@ -23,7 +23,7 @@ swap_size_mb = 128
 
   [[services.ports]]
     port = 443
-    handlers = []
+    handlers = ['proxy_proto']
 
 [[services]]
   protocol = 'udp'
@@ -59,8 +59,8 @@ swap_size_mb = 128
   local_path = "jsx.jp/fullchain.pem"
 
 [[files]]
-  guest_path = "/home/node/jsx.jp/private.pem"
-  local_path = "jsx.jp/private.pem"
+  guest_path = "/home/node/jsx.jp/privkey.pem"
+  local_path = "jsx.jp/privkey.pem"
 
 [[vm]]
   size = 'shared-cpu-1x'
